@@ -1,0 +1,12 @@
+numpy
+scipy
+soundfile
+pillow
+python-docx
+playwright
+# GPU steps only (separate/, script/transcribe_words.py, script/force_align.py, takes/transcribe_takes.py)
+# audio-separator[gpu]
+# faster-whisper
+# torch
+# torchaudio
+# librosa

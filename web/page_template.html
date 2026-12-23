@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EDEFF2; --surface:#FFFFFF; --sunk:#F5F7F9;
+  --ink:#14171B; --muted:#59616B; --faint:#697179;
+  --line:#DCE0E5; --line2:#C4CAD1;
+  --sel:#1F4B6E; --sel-bg:#E2EBF3;
+  --mark:#F6DE8E; --mark-ink:#4A3B10;
+  --done:#2F7A66;
+  --f1:#25765C; --m1:#A8512F; --m2:#3D6DA6; --m3:#8A5A8F; --etc:#68737F; --x5:#B23A6B; --x6:#7A6A1E; --x7:#4F6B2A; --x8:#2E7C8C; --on-pill:#fff;
+  --sans:"Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,"Malgun Gothic",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#12151A; --surface:#1A1E24; --sunk:#20252C;
+  --ink:#E4E8ED; --muted:#8E97A2; --faint:#8A939D;
+  --line:#262C33; --line2:#39414A;
+  --sel:#9CC2E0; --sel-bg:#1E2B37;
+  --mark:#5A4712; --mark-ink:#F6DE8E;
+  --done:#63BCA4;
+  --f1:#55B896; --m1:#E08A63; --m2:#6B9BD2; --m3:#B98BBD; --etc:#8C97A3; --x5:#E486AE; --x6:#CDB85A; --x7:#9CC06A; --x8:#6CC3D3; --on-pill:#12151A;
+}}
+:root[data-theme=dark]{
+  --bg:#12151A; --surface:#1A1E24; --sunk:#20252C;
+  --ink:#E4E8ED; --muted:#8E97A2; --faint:#8A939D;
+  --line:#262C33; --line2:#39414A;
+  --sel:#9CC2E0; --sel-bg:#1E2B37;
+  --mark:#5A4712; --mark-ink:#F6DE8E;
+  --done:#63BCA4;
+  --f1:#55B896; --m1:#E08A63; --m2:#6B9BD2; --m3:#B98BBD; --etc:#8C97A3; --x5:#E486AE; --x6:#CDB85A; --x7:#9CC06A; --x8:#6CC3D3; --on-pill:#12151A;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:0.9375rem;line-height:1.6;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:77.5rem;margin:0 auto;padding:1.25rem 1rem 3.5rem}
+
+header{margin-bottom:0.875rem}
+h1{font-size:clamp(1.1875rem,3.2vw,1.5rem);font-weight:700;margin:0 0 0.1875rem;letter-spacing:-.02em}
+.sub{margin:0;color:var(--muted);font-size:0.8438rem}
+.sub b{color:var(--ink);font-weight:500;font-family:var(--mono)}
+
+.cast{display:flex;flex-wrap:wrap;gap:0.4375rem;margin:0.875rem 0 0.375rem;align-items:center}
+.cast .lab{font-size:0.8125rem;color:var(--muted);margin-right:2px}
+.pill{font:500 0.8438rem/1 var(--sans);padding:0.5rem 0.8125rem;border-radius:62.4375rem;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line2);
+  display:inline-flex;align-items:center;gap:0.4375rem}
+.pill .dot{width:0.5625rem;height:0.5625rem;border-radius:50%;background:currentColor;flex:none}
+.pill .n{font-family:var(--mono);font-size:0.7188rem;opacity:.7}
+.pill[aria-pressed=true]{border-color:transparent}
+.pill[aria-pressed=true] .dot{background:var(--on-pill);opacity:.8}
+.roles{margin:0 0 1rem;font-size:0.7812rem;color:var(--muted);min-height:1.6em}
+.roles b{color:var(--ink);font-weight:500}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media (max-width:920px){.layout{grid-template-columns:1fr}}
+.pane{background:var(--surface);border:1px solid var(--line);border-radius:0.625rem;overflow:hidden}
+.stick{position:sticky;top:0.75rem;z-index:2}
+video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+.bar{display:flex;gap:0.4375rem;padding:0.625rem 0.6875rem;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+button,select{font-family:var(--sans);font-size:0.8125rem;padding:0.4375rem 0.6875rem;border-radius:0.375rem;
+  background:var(--sunk);color:var(--ink);border:1px solid var(--line2);cursor:pointer}
+button:hover,select:hover{border-color:var(--sel)}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+button.on{background:var(--sel-bg);border-color:var(--sel);color:var(--sel);font-weight:500}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:0.375rem;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button+button{border-left:1px solid var(--line2)}
+.tc{font-family:var(--mono);font-size:0.8125rem;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+.tc b{color:var(--ink);font-weight:500}
+.dl{font:500 0.8125rem/1 var(--sans);text-decoration:none;padding:0.4375rem 0.6875rem;border-radius:0.375rem;
+  background:var(--sunk);color:var(--ink);border:1px solid var(--line2);display:inline-block}
+.dl:hover{border-color:var(--sel);color:var(--sel)}
+
+.tools{display:flex;gap:0.5625rem;padding:0.625rem 0.75rem;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.tools .sp{font-size:0.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog{height:0.25rem;background:var(--line);border-radius:0.1875rem;overflow:hidden;flex:1;min-width:4.375rem}
+.prog i{display:block;height:100%;background:var(--done);width:0;transition:width .2s}
+.script{max-height:70vh;overflow-y:auto;scroll-behavior:smooth}
+.ln{display:grid;grid-template-columns:0.1875rem 3.125rem 1fr 1.625rem;gap:0 0.625rem;align-items:start;
+  padding:0.5rem 0.75rem 0.5rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ln:last-child{border-bottom:0}
+.ln:hover{background:var(--sunk)}
+.ln .rail{grid-column:1;align-self:stretch;background:currentColor;opacity:.32;border-radius:0 2px 2px 0}
+.ln .t{grid-column:2;font-family:var(--mono);font-size:0.7188rem;color:var(--faint);padding-top:0.3125rem;
+  font-variant-numeric:tabular-nums}
+.ln .body{grid-column:3;min-width:0}
+.ln .who{font-size:0.7188rem;font-weight:500;color:currentColor;display:block;margin-bottom:1px}
+.ln .who .act{color:var(--faint);font-weight:400;margin-left:0.3125rem}
+.ln .who .sep{font-weight:500;color:var(--mark-ink);background:var(--mark);border-radius:0.1875rem;padding:0 0.3125rem;margin-left:0.375rem;font-size:0.6562rem}
+.ln .txt{font-size:1rem;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.ln .txt.en{color:var(--muted);font-style:italic}
+.ln .orig{font-size:0.7812rem;line-height:1.45;color:var(--faint);margin-top:2px;overflow-wrap:anywhere}
+.ln .cb{grid-column:4;margin-top:0.4375rem;width:1rem;height:1rem;accent-color:var(--done);cursor:pointer}
+.ln.note{cursor:pointer}
+.ln.note .txt{font-size:0.8438rem;color:var(--muted)}
+.ln.mine .rail{opacity:1}
+.ln.mine .txt{font-weight:500}
+.ln.other{opacity:.5}
+.ln.other .txt{font-size:0.875rem}
+.ln.now{background:var(--sel-bg)}
+.ln.now.other{opacity:.72}
+.ln.done .txt{background:var(--mark);color:var(--mark-ink);box-shadow:0 0 0 0.1875rem var(--mark);border-radius:2px}
+.sc{padding:0.6875rem 0.75rem 0.625rem;background:var(--sunk);border-bottom:1px solid var(--line);border-top:2px solid var(--line2);cursor:pointer}
+.sc:first-child{border-top:0}
+.sc:hover b{color:var(--sel)}
+.sc b{font-size:0.9062rem;font-weight:700}
+.sc .tm{font-family:var(--mono);font-size:0.7188rem;color:var(--faint);margin-left:0.5rem}
+.sc .ws{display:block;font-size:0.7812rem;color:var(--muted);margin-top:2px}
+.sc .ws em{font-style:normal;color:var(--faint)}
+.sc .ws .me{font-weight:700;color:var(--ink)}
+.scbar{display:flex;gap:0.375rem;flex-wrap:wrap;padding:0.625rem 0.6875rem;border-top:1px solid var(--line);align-items:center}
+.scbar .lab{font-size:0.8125rem;color:var(--muted)}
+.scbar button{min-width:2.125rem;font-family:var(--mono)}
+.scbar .off{opacity:.45}
+.scname{flex-basis:100%;font-size:0.8125rem;color:var(--muted)}
+@media print{.scbar{display:none!important}.sc{background:#eee!important;break-after:avoid;break-inside:avoid;cursor:auto}}
+.hint{padding:0.6875rem 0.75rem;font-size:0.7812rem;color:var(--faint);border-top:1px solid var(--line);margin:0}
+kbd{font-family:var(--mono);font-size:0.6875rem;background:var(--sunk);border:1px solid var(--line2);
+  border-radius:0.1875rem;padding:1px 0.25rem}
+
+@media screen and (min-width:1500px){
+  html{font-size:max(16px,min(.86vw,1.62vh))}
+  .wrap{max-width:none;padding:1.1rem 1.6rem 1.5rem}
+  h1{font-size:1.5rem}
+  .layout{grid-template-columns:min(calc((100vh - 21rem)*16/9),68%) minmax(0,1fr)}
+  .script{max-height:calc(100vh - 21.2rem)}
+}
+@media print{
+  :root,:root:not([data-theme=light]),:root[data-theme=dark]{
+    --ink:#14171B; --muted:#59616B; --faint:#697179; --line:#DCE0E5; --line2:#C4CAD1;
+    --mark:#F6DE8E; --mark-ink:#4A3B10; --done:#2F7A66;
+    --f1:#25765C; --m1:#A8512F; --m2:#3D6DA6; --m3:#8A5A8F; --etc:#68737F; --x5:#B23A6B; --x6:#7A6A1E; --x7:#4F6B2A; --x8:#2E7C8C;
+  }
+  @page{size:A4;margin:14mm}
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.45}
+  .wrap{max-width:none;padding:0}
+  .pane.vid,.tools,.bar,.hint,.cast,.noprint,.roles:not(.picked){display:none!important}
+  .roles.picked{display:block;margin:0 0 4mm;color:#000;font-size:10pt}
+  header{margin-bottom:6mm;border-bottom:1.2pt solid #000;padding-bottom:2.5mm}
+  .layout{display:block}
+  .pane{border:0;border-radius:0;background:#fff}
+  .script{max-height:none;overflow:visible}
+  .ln{grid-template-columns:2.5pt 44px 1fr 20px;padding:3.5pt 0;border-bottom:.3pt solid #ccc;
+    break-inside:avoid;background:#fff!important;cursor:auto}
+  .ln .rail{background:#000;opacity:.25}
+  .ln.mine .rail{opacity:1}
+  .ln.other,.ln.now.other{opacity:1}
+  .ln.other .txt{color:#555;font-size:9pt}
+  .ln.mine .txt{font-weight:700}
+  .ln .t{color:#666}
+  .ln .orig{color:#666;font-size:8.5pt}
+  .ln .who .sep{background:none;border:.5pt solid #000;color:#000}
+  .ln.done .txt{background:#F6DE8E;box-shadow:0 0 0 2pt #F6DE8E;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ln .cb{-webkit-appearance:none;appearance:none;width:9pt;height:9pt;
+    border:.7pt solid #000;border-radius:1pt;background:#fff}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>{{TITLE}}</h1>
+  <p class="sub">{{SUBTITLE}} · 배우 {{ACTORS}}명 · 러닝타임 <b id="s-dur">—</b> · 대사 <b id="s-cnt">—</b></p>
+</header>
+
+<div class="cast" id="cast"><span class="lab">내 배역</span></div>
+<p class="roles" id="roles"></p>
+
+<div class="layout">
+  <div class="pane vid stick">
+    <video id="v" controls preload="metadata" playsinline>
+      <source src="{{V:video_stream.mp4}}" type="video/mp4">
+    </video>
+    <div class="bar">
+      <span class="seg">
+        <button id="b-orig" class="on" type="button">원본 음성</button>
+        <button id="b-dub" type="button">대사 제거</button>
+      </span>
+      <button id="b-stop" type="button">장면 끝에서 멈춤</button>
+      <button id="b-follow" class="on" type="button">대본 따라가기</button>
+      <button id="b-en" type="button">원문</button>
+      <a class="dl" href="{{V:video_hq.mp4}}" download>고화질 영상</a>
+      <a class="dl" href="{{V:video_hq_mne.mp4}}" download>고화질 MnE</a>
+      <span class="tc"><b id="now">00:00</b> / <span id="tot">00:00</span></span>
+    </div>
+    <div class="scbar" id="scbar"><span class="lab">장면</span></div>
+  </div>
+
+  <div class="pane">
+    <div class="tools">
+      <span class="sp" id="cnt">전체 보기</span>
+      <span class="prog"><i id="prog"></i></span>
+      <a class="dl" href="{{V:대본.docx}}" download>대본 DOCX</a>
+      <a class="dl" href="{{V:대본_인쇄용.pdf}}" download>대본 PDF</a>
+      <button id="b-clear" type="button">체크 비우기</button>
+      <button id="b-print" type="button">인쇄</button>
+    </div>
+    <div class="script" id="list"></div>
+    <p class="hint"><kbd>space</kbd> 재생·정지 · <kbd>←</kbd> <kbd>→</kbd> 3초 이동 · 줄을 누르면 그 장면으로 이동합니다. 장면 번호를 누르면 그 장면부터 재생하고, <b>장면 끝에서 멈춤</b>을 켜면 다음 장면 앞에서 멈춥니다. 녹음을 끊거나 역할을 바꿀 때는 장면 사이에서 바꾸세요. {{HINT}}</p>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var D = {{DATA}};
+var GROUPS = {{GROUPS}};
+var COLORS = {{COLORS}};
+function colorOf(a){ return "var("+(COLORS[a]||"--etc")+")"; }
+
+var KEY="{{STORE_KEY}}";
+var store={done:{},mine:"",en:false};
+try{ var raw=localStorage.getItem(KEY); if(raw){ var p=JSON.parse(raw); if(p&&p.done) store=p; } }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
+
+function mmss(s){ s=Math.max(0,s|0); return String((s/60)|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); }
+
+var v=document.getElementById("v");
+var list=document.getElementById("list"), rows=[];
+var nLines=0;
+
+var scHead=[], lastSc=0;
+function mkScene(n){
+  var S=D.scenes[n-1], h=document.createElement("div"); h.className="sc";
+  var b=document.createElement("b"); b.textContent="장면 "+n+". "+S.title; h.appendChild(b);
+  var tm=document.createElement("span"); tm.className="tm"; tm.textContent=mmss(S.t)+"~"+mmss(S.e); h.appendChild(tm);
+  var ws=document.createElement("span"); ws.className="ws";
+  S.who.forEach(function(w,i){
+    if(i) ws.appendChild(document.createTextNode(", "));
+    var x=document.createElement("span"); x.dataset.a=w.actor; x.textContent=w.role+" "+w.n+"줄"; ws.appendChild(x);
+    var m=document.createElement("em"); m.textContent=" ("+w.actor+")"; x.appendChild(m);
+  });
+  h.appendChild(ws); h.addEventListener("click",function(){ goScene(n); });
+  list.appendChild(h); scHead.push(h);
+}
+D.rows.forEach(function(L){
+  if(L.sc!==lastSc){ lastSc=L.sc; mkScene(L.sc); }
+  var k = Math.round(L.t*100)+":"+L.role;   // stable key for saved checks
+  var isLine = L.kind==="line", isMine = isLine || L.kind==="sung";  // a sing-along belongs to its actor
+  var el=document.createElement("div");
+  el.className="ln"+(isLine?"":" note"); el.style.color=isMine?colorOf(L.actor):"var(--etc)";
+
+  var rail=document.createElement("span"); rail.className="rail"; el.appendChild(rail);
+  var t=document.createElement("span"); t.className="t"; t.textContent=mmss(Math.round(L.t)); el.appendChild(t);
+
+  var body=document.createElement("div"); body.className="body";
+  var who=document.createElement("span"); who.className="who";
+  who.textContent = L.kind==="caption" ? "화면 자막" : (L.kind==="song" ? "음악" : L.role);
+  if(L.actor){ var ac=document.createElement("span"); ac.className="act"; ac.textContent=L.actor; who.appendChild(ac); }
+  if(L.sep){ var sp=document.createElement("span"); sp.className="sep"; sp.textContent="따로 녹음"; who.appendChild(sp); }
+  var tx=document.createElement("div"); tx.className="txt";
+  var orig=null;
+  if(L.kind==="song"){ tx.textContent="♪ 삽입곡"; }
+  else if(L.kind==="sung"){ tx.textContent="♪ 노래를 따라 부름"; }
+  else if(L.ko){ tx.textContent=L.ko;
+    if(L.en){ orig=document.createElement("div"); orig.className="orig"; orig.textContent=L.en; } }
+  else { tx.textContent=L.en; tx.classList.add("en"); }
+  body.appendChild(who); body.appendChild(tx); if(orig) body.appendChild(orig); el.appendChild(body);
+
+  var cb=null;
+  if(isLine) nLines++;
+  if(isMine){
+    cb=document.createElement("input");
+    cb.type="checkbox"; cb.className="cb"; cb.id="c"+k;
+    cb.setAttribute("aria-label", mmss(Math.round(L.t))+" "+L.role+(isLine?" 대사":" 노래")+" 녹음 완료");
+    cb.checked=!!store.done[k];
+    cb.addEventListener("click",function(e){ e.stopPropagation(); });
+    cb.addEventListener("change",function(){
+      if(cb.checked) store.done[k]=1; else delete store.done[k];
+      el.classList.toggle("done",cb.checked); save(); tally();
+    });
+    el.appendChild(cb);
+    el.classList.toggle("done",cb.checked);
+  }
+  el.addEventListener("click",function(){ v.currentTime=L.t; v.play().catch(function(){}); });
+  list.appendChild(el);
+  rows.push({L:L,k:k,el:el,cb:cb,orig:orig});
+});
+
+var scBtns=[], curSc=0, stopAt=null, scBar=document.getElementById("scbar"), scName=document.createElement("span");
+scName.className="scname";
+D.scenes.forEach(function(S,i){
+  var b=document.createElement("button"); b.type="button"; b.textContent=i+1; b.title=S.title;
+  b.setAttribute("aria-label","장면 "+(i+1)+" "+S.title);
+  b.addEventListener("click",function(){ goScene(i+1); }); scBar.appendChild(b); scBtns.push(b);
+});
+scBar.appendChild(scName);
+function sceneAt(t){ var n=1; for(var i=0;i<D.scenes.length;i++) if(D.scenes[i].t<=t+0.03) n=i+1; return n; }
+function goScene(n){
+  v.currentTime=D.scenes[n-1].t+0.02; showScene(n);
+  list.scrollTop=scHead[n-1].offsetTop-list.offsetTop;
+  v.play().catch(function(){});
+}
+function showScene(n){
+  if(n===curSc) return; curSc=n;
+  scBtns.forEach(function(b,i){ b.classList.toggle("on",i===n-1); });
+  scName.textContent=n+". "+D.scenes[n-1].title+" · "+mmss(D.scenes[n-1].t)+"~"+mmss(D.scenes[n-1].e);
+}
+showScene(1);
+document.getElementById("b-stop").addEventListener("click",function(){ store.stop=!store.stop; this.classList.toggle("on",!!store.stop); save(); });
+document.getElementById("b-stop").classList.toggle("on",!!store.stop);
+var castBox=document.getElementById("cast");
+var counts={}; D.rows.forEach(function(L){ if(L.kind==="line") counts[L.actor]=(counts[L.actor]||0)+1; });
+var pills=[];
+function mkPill(key,label,color,n){
+  var b=document.createElement("button");
+  b.type="button"; b.className="pill"; b.dataset.k=key; b.dataset.c=color;
+  b.style.color=color;
+  var d=document.createElement("span"); d.className="dot"; b.appendChild(d);
+  b.appendChild(document.createTextNode(label));
+  if(n!=null){ var s=document.createElement("span"); s.className="n"; s.textContent=n; b.appendChild(s); }
+  b.addEventListener("click",function(){ store.mine=(store.mine===key)?"":key; save(); applyMine(); });
+  castBox.appendChild(b); pills.push(b); return b;
+}
+mkPill("","전체","var(--muted)",null);
+Object.keys(D.actors).forEach(function(a){
+  mkPill(a, a+" · "+D.actors[a][0], colorOf(a), counts[a]||0);
+});
+
+function applyMine(){
+  var m=store.mine;
+  pills.forEach(function(p){
+    var on=p.dataset.k===m;
+    p.setAttribute("aria-pressed", on?"true":"false");
+    p.style.background = on ? p.dataset.c : "";
+    p.style.color = on ? "var(--on-pill)" : p.dataset.c;
+  });
+  rows.forEach(function(r){
+    var mine = (r.L.kind==="line" || r.L.kind==="sung") && r.L.actor===m;
+    r.el.classList.toggle("mine", !!m && mine);
+    r.el.classList.toggle("other", !!m && !mine && !GROUPS[r.L.actor]);
+  });
+  D.scenes.forEach(function(S,i){
+    scBtns[i].classList.toggle("off", !!m && !S.who.some(function(w){ return w.actor===m||GROUPS[w.actor]; }));
+    scHead[i].querySelectorAll("[data-a]").forEach(function(x){ x.classList.toggle("me", x.dataset.a===m); });
+  });
+  var rl=document.getElementById("roles");
+  rl.textContent=""; rl.classList.toggle("picked", !!m);
+  if(m){ var b=document.createElement("b"); b.textContent=m+": "; rl.appendChild(b);
+         rl.appendChild(document.createTextNode(D.actors[m].join(", "))); }
+  else { rl.textContent="배우를 고르면 그 배우가 맡은 배역의 대사만 진하게 보입니다."; }
+  document.getElementById("cnt").textContent = m ? m+" "+(counts[m]||0)+"줄" : "전체 보기";
+  tally();
+}
+function tally(){
+  var m=store.mine;
+  var tgt=rows.filter(function(r){ return r.cb && r.L.kind==="line" && (!m || r.L.actor===m); });  // progress counts spoken lines
+  var n=0; tgt.forEach(function(r){ if(store.done[r.k]) n++; });
+  document.getElementById("prog").style.width=(tgt.length? n/tgt.length*100:0)+"%";
+}
+function applyEn(){
+  document.getElementById("b-en").classList.toggle("on",!!store.en);
+  rows.forEach(function(r){ if(r.orig) r.orig.style.display=store.en?"":"none"; });
+}
+document.getElementById("b-en").addEventListener("click",function(){ store.en=!store.en; save(); applyEn(); });
+
+document.getElementById("s-cnt").textContent=nLines+"줄";
+document.getElementById("s-dur").textContent=mmss(D.duration_s+0.5);
+document.getElementById("tot").textContent=mmss(D.duration_s+0.5);
+applyMine(); applyEn();
+
+var follow=true, cur=-1, dubOn=false;
+document.getElementById("b-follow").addEventListener("click",function(){
+  follow=!follow; this.classList.toggle("on",follow);
+});
+function tick(){
+  var sn=sceneAt(v.currentTime);
+  if(store.stop && !v.paused && !v.seeking && sn===curSc+1 && v.currentTime-D.scenes[sn-1].t<0.6){
+    v.pause(); v.currentTime=D.scenes[sn-1].t+0.02; showScene(sn); return;   // wait at the start of the next scene
+  }
+  if(!v.seeking) showScene(sn);
+  document.getElementById("now").textContent=mmss(v.currentTime);
+  var t=v.currentTime, idx=-1;
+  for(var i=0;i<rows.length;i++){ if(rows[i].L.t<=t+0.03) idx=i; else break; }
+  if(idx!==cur){
+    if(cur>=0) rows[cur].el.classList.remove("now");
+    cur=idx;
+    if(cur>=0){
+      rows[cur].el.classList.add("now");
+      if(follow){ var el=rows[cur].el;  // scroll the script pane only, not the whole page
+        list.scrollTop = el.offsetTop - list.offsetTop - list.clientHeight/2 + el.offsetHeight/2; }
+    }
+  }
+}
+v.addEventListener("timeupdate",tick); v.addEventListener("seeked",tick);
+(function loop(){ if(!v.paused) tick(); requestAnimationFrame(loop); })();
+
+var SRC={o:"{{V:video_stream.mp4}}", d:"{{V:video_stream_mne.mp4}}"};
+if(screen.width*(window.devicePixelRatio||1)>=2500 && innerWidth>=1500){ SRC={o:"{{V:video_hq.mp4}}", d:"{{V:video_hq_mne.mp4}}"}; v.src=SRC.o; }  // large screens get the lightly compressed files
+function setMode(dub){
+  if(dub===dubOn) return;
+  dubOn=dub;
+  var t=v.currentTime, playing=!v.paused, rate=v.playbackRate;
+  v.src=dub?SRC.d:SRC.o;
+  v.addEventListener("loadedmetadata",function(){ v.currentTime=t; v.playbackRate=rate; if(playing) v.play().catch(function(){}); },{once:true});
+  v.load();
+  document.getElementById("b-orig").classList.toggle("on",!dub);
+  document.getElementById("b-dub").classList.toggle("on",dub);
+}
+document.getElementById("b-orig").addEventListener("click",function(){ setMode(false); });
+document.getElementById("b-dub").addEventListener("click",function(){ setMode(true); });
+
+document.getElementById("b-clear").addEventListener("click",function(){
+  if(!confirm("체크를 모두 지울까요?")) return;
+  store.done={}; save();
+  rows.forEach(function(r){ if(r.cb){ r.cb.checked=false; r.el.classList.remove("done"); } });
+  tally();
+});
+document.getElementById("b-print").addEventListener("click",function(){ window.print(); });
+document.addEventListener("keydown",function(e){
+  if(e.target===v || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;  // the video's own controls handle keys when it has focus
+  if(e.key===" "){ e.preventDefault(); v.paused? v.play(): v.pause(); }
+  if(e.key==="ArrowLeft") v.currentTime=Math.max(0,v.currentTime-3);
+  if(e.key==="ArrowRight") v.currentTime+=3;
+});
+})();
+</script>
+</body>
+</html>

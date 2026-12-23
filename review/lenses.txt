@@ -1,0 +1,10 @@
+CAUSE AND EFFECT. For every non-verbal sound and exclamation (screams, laughs, gasps, sighs, yawns) find the exact visual event that causes it at 10+ fps: impact, bite, fall, startle, mouth opening. The reaction must not precede its cause and must not come late.
+ARTIFICIAL SOUND. Look for anything that makes a voice sound processed, tunnel-like, metallic, robotic, phasey, muffled, telephone-like or boxy: compare each stem with its raw take for spectral envelope, comb filtering, decay after speech, modulation, crest factor and compressor pumping.
+DIALOGUE FLOW. Read the script with the timings as a conversation. Look for sentences of one speaker that run into each other, replies that come before the question ends, pauses that kill a joke, words broken apart, and interruptions that no longer interrupt.
+MOUTHS, FIRST HALF. At 8+ fps, find shots where a visible mouth clearly speaks in silence or stays shut while the voice sounds, or the wrong character seems to speak.
+MOUTHS, SECOND HALF. The same for the second half.
+LOUDNESS AS PERCEIVED. Find lines that jump out or sink, emotional peaks flattened to ordinary speech, music or effects that dip or pump around speech, and impacts masked by a voice. Use K-weighted 400 ms windows of mix, stems and raw takes.
+VOICE CONSISTENCY. Does each character sound like the same person in the same recording from line to line: tone, pitch, noise floor, distance to the microphone, clipping, whistles?
+SILENCES AND LEFTOVERS. Check every dub gap over 1.5 s: remains of the original language, missing shouts or laughs, ticks, breaths, unnaturally dead background.
+STORY AND LINES. Compare script, transcript and picture: does each line land on what it talks about, are reveals and punchlines at the right moment, is a word lost?
+FINAL AUDIENCE PASS. Watch the finished file from start to end in 15 s windows as a first-time viewer. Also check decoding, first and last three seconds, audio against picture drift.

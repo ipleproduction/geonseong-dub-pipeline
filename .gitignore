@@ -1,0 +1,15 @@
+# Recordings, footage and scripts never belong in this repository
+projects/
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.mp4
+*.mkv
+*.aup3
+*.aup4
+*.srt
+*.docx
+*.pdf
+*.ckpt
+__pycache__/
