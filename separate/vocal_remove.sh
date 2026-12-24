@@ -44,7 +44,7 @@ ffmpeg -hide_banner -loglevel error -y -i "$IN" -map 0:a:0 -vn -ac 2 -ar 44100 -
 CHUNK="${VOCAL_REMOVE_CHUNK:-}"
 if [ -z "$CHUNK" ] && awk -v d="$DUR" 'BEGIN{exit !(d > 3600)}'; then CHUNK=600; fi
 ARGS=("$TMP/in.wav" --model_filename "$MODEL" --model_file_dir "$MODELS" --output_dir "$TMP/out"
-      --output_format WAV --normalization 1.0 --log_level INFO)
+      --output_format WAV --normalization 1.0 --use_autocast --log_level INFO)
 [ -n "$CHUNK" ] && ARGS+=(--chunk_duration "$CHUNK")
 echo "separating: $IN (${DUR}s, model=$MODEL${CHUNK:+, chunk=${CHUNK}s})"
 "$VENV/bin/audio-separator" "${ARGS[@]}" > "$TMP/sep.log" 2>&1 \

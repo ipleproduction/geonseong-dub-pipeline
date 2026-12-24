@@ -5,22 +5,25 @@
 ## 1. 대사 제거
 
 ```bash
-bash separate/vocal_remove.sh P/audio/original.wav voc_bg.wav          # 기본: BS-Roformer
-git clone https://github.com/kwatcharasupat/bandit-v2                   # 같은 위치에서 실행
-python separate/bandit_infer.py checkpoint-eng.ckpt P/audio/original.wav film
-python separate/compare.py P/audio/original.wav P/lines.json voc_bg.wav film_background.wav <세 번째 결과.wav>
-python separate/hybrid.py voc_bg.wav film_background.wav P/lines.json P/audio/background.wav
+git clone https://github.com/kwatcharasupat/bandit-v2                   # 처음 한 번
+curl -L -o checkpoint-multi.ckpt https://zenodo.org/records/12701995/files/checkpoint-multi.ckpt
+bash separate/vocal_remove.sh P/audio/original.wav P/audio/voc_bg.wav   # BS-Roformer. 2단계가 voc_bg_vocals.wav를 쓴다
+bash separate/background.sh P                                           # 2단계 뒤에 실행. P/audio/background.wav
 ```
+
+`background.sh`가 기본 방법이다. 대사 앞뒤 0.3초까지는 BS-Roformer, 나머지는 Bandit v2 결과를 쓴다. 이미 만든 중간 결과는 다시 쓰므로 줄의 시각을 고친 뒤 다시 실행해도 금방 끝난다. `bandit-v2`와 가중치가 다른 폴더에 있으면 `BANDIT_DIR`로 알려 준다. 대본에 없는 비명이나 숨소리도 더빙했다면 5단계에서 나온 `P/events.json`을 두 번째 인자로 넘긴다.
+
+모델을 비교할 때는 `python separate/compare.py P/audio/original.wav P/lines.json <결과.wav> <결과.wav> <결과.wav>`를 쓴다.
 
 `vocal_remove.sh`는 `~/venvs/sep`에 `audio-separator`가 설치된 Linux와 systemd를 전제로 한다. 다른 환경에서는 `audio-separator`를 직접 실행해도 된다.
 
-`compare.py`의 "남은 목소리" 값은 여러 결과의 중앙값을 기준으로 하므로 셋 이상을 넣어야 의미가 있다. `hybrid.py`는 줄의 시각이 있어야 하므로 2단계 뒤에 실행한다.
+`compare.py`의 "남은 목소리" 값은 여러 결과의 중앙값을 기준으로 하므로 셋 이상을 넣어야 의미가 있다.
 
 ## 2. 대본과 시각
 
 ```bash
 python script/transcribe_words.py P/audio/original.wav words.json en
-python script/force_align.py voc_bg_vocals.wav P/lines.json
+python script/force_align.py P/audio/voc_bg_vocals.wav P/lines.json
 python script/make_srt.py P ko 한국어.srt
 ```
 

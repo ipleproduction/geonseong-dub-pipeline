@@ -1,6 +1,6 @@
 """Bandit v2 (film dialogue / music / effects) inference without its training stack.
 
-Usage: bandit_infer.py <checkpoint-eng.ckpt> <48 kHz stereo.wav> <output prefix> [first seconds only]
+Usage: bandit_infer.py <checkpoint-multi.ckpt> <48 kHz stereo.wav> <output prefix> [first seconds only]
 Needs a clone of https://github.com/kwatcharasupat/bandit-v2 in ./bandit-v2 and weights from
 https://zenodo.org/records/12701995. Writes <prefix>_speech.wav, _music.wav, _sfx.wav and _background.wav (input minus speech).
 7.5 minutes take about 2 minutes and 4 GB on an RTX 3080.
